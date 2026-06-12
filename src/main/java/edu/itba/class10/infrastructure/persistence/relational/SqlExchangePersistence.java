@@ -7,7 +7,6 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
@@ -21,10 +20,6 @@ public class SqlExchangePersistence implements ExchangePersistence {
 	public void save(SingleConversionEntity entity) {
 		final var sqlEntity = this.singleConversionSqlMapper.toSql(entity);
 		this.singleConversionJpaRepository.save(sqlEntity);
-	}
-
-	public Optional<SingleConversionEntity> findById(long id) {
-		return this.singleConversionJpaRepository.findById(id).map(this.singleConversionSqlMapper::toDomain);
 	}
 
 	@Override

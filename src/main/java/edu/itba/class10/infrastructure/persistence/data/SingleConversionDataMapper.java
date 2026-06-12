@@ -17,7 +17,7 @@ public class SingleConversionDataMapper {
 
 	public SingleConversionEntity toDomain(SingleConversionDocument document) {
 		return new SingleConversionEntity(LocalDate.parse(document.getDate()),
-				MoneyAmount.create(Currency.valueOf(document.getBaseCurrency()), document.getOriginalAmount()),
-				MoneyAmount.create(Currency.valueOf(document.getTargetCurrency()), document.getConvertedAmount()));
+				MoneyAmount.create(Currency.valueOf(document.getFromCurrency()), document.getFromAmount()),
+				MoneyAmount.create(Currency.valueOf(document.getToCurrency()), document.getToAmount()));
 	}
 }

@@ -30,7 +30,7 @@ class CurrencyConverterIT extends IntegrationTest {
 	void convertsAndPersistsSingleConversion() {
 		final var moneyAmount = MoneyAmount.create(Currency.EUR, 100);
 
-		final var result = this.currencyConverter.convert(moneyAmount, Currency.USD);
+		final var result = this.currencyConverter.convertAndRecord(moneyAmount, Currency.USD);
 
 		assertThat(result, is(MoneyAmount.create(Currency.USD, 10200)));
 

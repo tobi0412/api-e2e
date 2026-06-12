@@ -22,12 +22,16 @@ public class CurrencyConverterImpl implements CurrencyConverter {
 	private final ExchangePersistence exchangePersistence;
 
 	public MoneyAmount convert(final MoneyAmount moneyAmount, final Currency toCurrency) {
-		final var result = this.convert(moneyAmount, List.of(toCurrency)).getFirst();
+		return this.convert(moneyAmount, List.of(toCurrency)).getFirst();
+	}
+
+	public MoneyAmount convertAndRecord(final MoneyAmount moneyAmount, final Currency toCurrency) {
+		final var result = this.convert(moneyAmount, toCurrency);
 		this.exchangePersistence.save(this.createSingleConversionEntity(moneyAmount, result));
 		return result;
 	}
 
-	private SingleConversionEntity createSingleConversionEntity(final MoneyAmount from, MoneyAmount to) {
+	private SingleConversionEntity createSingleConversionEntity(final MoneyAmount from, final MoneyAmount to) {
 		return new SingleConversionEntity(LocalDate.now(), from, to);
 	}
 

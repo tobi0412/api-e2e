@@ -23,7 +23,7 @@ public class ExchangeController implements ExchangeApi {
 	public ResponseEntity<ConvertedAmount> convertToSingleCurrency(final SingleConversionRequest request) {
 		final var moneyAmount = this.singleConversionMapper.toMoneyAmount(request);
 		final var requestedCurrency = this.singleConversionMapper.toCurrency(request);
-		final var result = this.currencyConverter.convert(moneyAmount, requestedCurrency);
+		final var result = this.currencyConverter.convertAndRecord(moneyAmount, requestedCurrency);
 		final var convertedAmount = this.singleConversionMapper.toConvertedAmount(result);
 		return ResponseEntity.ok(convertedAmount);
 	}

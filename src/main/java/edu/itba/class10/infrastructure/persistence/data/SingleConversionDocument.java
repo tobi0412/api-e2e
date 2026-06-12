@@ -14,8 +14,8 @@ public class SingleConversionDocument {
 	private String id;
 	@Indexed
 	private String date;
-	private String baseCurrency;
-	private String targetCurrency;
-	private double originalAmount;
-	private double convertedAmount;
+	private String fromCurrency;
+	private String toCurrency;
+	private double fromAmount;
+	private double toAmount;
 }

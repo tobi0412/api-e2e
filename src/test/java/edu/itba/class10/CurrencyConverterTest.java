@@ -55,6 +55,21 @@ class CurrencyConverterTest {
 
 		// Then
 		final var expected = MoneyAmount.create(USD, 10200);
+		assertThat(result, is(expected));
+	}
+
+	@Test
+	void convertAndRecordPersistsTheConversion() {
+		// Given
+		when(this.mockExchangeRateProvider.getExchangeRate(any()))
+				.thenReturn(new ExchangeRateResponse(Map.of(USD, 102.0)));
+		final var converter = new CurrencyConverterImpl(this.mockExchangeRateProvider, this.exchangePersistence);
+
+		// When
+		final var result = converter.convertAndRecord(MoneyAmount.create(EUR, 100), USD);
+
+		// Then
+		final var expected = MoneyAmount.create(USD, 10200);
 		verify(this.exchangePersistence, times(1)).save(any());
 		assertThat(result, is(expected));
 	}

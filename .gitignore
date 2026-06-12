@@ -28,3 +28,6 @@ replay_pid*
 
 # Documentation (specs, plans, superpowers docs)
 docs/
+
+# Maven build output
+target/

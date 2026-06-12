@@ -37,7 +37,7 @@ public class ExchangeControllerTest {
 		final var controller = new ExchangeController(this.currencyConverter, this.getSingleConversions,
 				new SingleConversionMapper());
 
-		when(this.currencyConverter.convert(requestedAmount, requestedCurrency)).thenReturn(expectedAmount);
+		when(this.currencyConverter.convertAndRecord(requestedAmount, requestedCurrency)).thenReturn(expectedAmount);
 
 		// When
 		final var result = controller.convertToSingleCurrency(request);

@@ -9,4 +9,6 @@ public interface CurrencyConverter {
 	MoneyAmount convert(final MoneyAmount moneyAmount, final Currency toCurrency);
 
 	List<MoneyAmount> convert(final MoneyAmount moneyAmount, final List<Currency> targetCurrencies);
+
+	MoneyAmount convertAndRecord(final MoneyAmount moneyAmount, final Currency toCurrency);
 }
