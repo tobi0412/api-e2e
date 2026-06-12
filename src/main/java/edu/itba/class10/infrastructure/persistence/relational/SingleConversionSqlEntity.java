@@ -1,12 +1,14 @@
 package edu.itba.class10.infrastructure.persistence.relational;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 
-@Data
+@Getter
+@Setter
 @Entity
 @Table(name = "single_conversion")
 public class SingleConversionSqlEntity {

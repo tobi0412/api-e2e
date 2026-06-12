@@ -12,6 +12,7 @@ import edu.itba.class10.http.base.HttpRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -25,13 +26,23 @@ public class HttpExchangeRateProvider implements ExchangeRateProvider {
 
 	@Override
 	public ExchangeRateResponse getExchangeRate(final LatestExchangeRateRequest request) {
-		final var baseUrl = this.exchangeApiConfiguration.defaultConfig().baseUrl();
-		final var currencies = request.targetCurrencies().stream().map(Currency::toString)
-				.collect(Collectors.joining(","));
-		final var response = this.httpClient
-				.get(HttpRequest.<ExchangeRateResponse>builder().endpoint(baseUrl).headers(this.getHeaders())
-						.params(Map.of("base_currency", request.baseCurrency().toString(), "currencies", currencies))
-						.responseType(ExchangeRateResponse.class).onError(ExchangeRateResponse.empty()).build());
+		return this.fetch(request.baseCurrency(), request.targetCurrencies(), ExchangeRateResponse.class,
+				ExchangeRateResponse.empty());
+	}
+
+	@Override
+	public HistoricalExchangeRateResponse getHistoricalExchangeRate(final HistoricalExchangeRateRequest request) {
+		return this.fetch(request.baseCurrency(), request.targetCurrencies(), HistoricalExchangeRateResponse.class,
+				HistoricalExchangeRateResponse.empty());
+	}
+
+	private <T> T fetch(final Currency baseCurrency, final List<Currency> targetCurrencies,
+			final Class<T> responseType, final T onError) {
+		final var currencies = targetCurrencies.stream().map(Currency::toString).collect(Collectors.joining(","));
+		final var response = this.httpClient.get(HttpRequest.<T>builder()
+				.endpoint(this.exchangeApiConfiguration.defaultConfig().baseUrl()).headers(this.getHeaders())
+				.params(Map.of("base_currency", baseCurrency.toString(), "currencies", currencies))
+				.responseType(responseType).onError(onError).build());
 
 		return response.data();
 	}
@@ -39,20 +50,6 @@ public class HttpExchangeRateProvider implements ExchangeRateProvider {
 	private Map<String, String> getHeaders() {
 		final var apiKey = this.exchangeApiConfiguration.defaultConfig().apiKey();
 		return Map.of("accept", "application/json", "apikey", apiKey);
-	}
-
-	@Override
-	public HistoricalExchangeRateResponse getHistoricalExchangeRate(final HistoricalExchangeRateRequest request) {
-		final var baseUrl = this.exchangeApiConfiguration.defaultConfig().baseUrl();
-		final var currencies = request.targetCurrencies().stream().map(Currency::toString)
-				.collect(Collectors.joining(","));
-		final var response = this.httpClient
-				.get(HttpRequest.<HistoricalExchangeRateResponse>builder().endpoint(baseUrl).headers(this.getHeaders())
-						.params(Map.of("base_currency", request.baseCurrency().toString(), "currencies", currencies))
-						.responseType(HistoricalExchangeRateResponse.class)
-						.onError(HistoricalExchangeRateResponse.empty()).build());
-
-		return response.data();
 	}
 
 }
