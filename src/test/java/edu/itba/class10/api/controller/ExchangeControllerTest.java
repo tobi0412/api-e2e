@@ -1,5 +1,6 @@
 package edu.itba.class10.api.controller;
 
+import edu.itba.class10.api.controller.mapper.SingleConversionMapper;
 import edu.itba.class10.converter.api.domain.Currency;
 import edu.itba.class10.converter.api.domain.SingleConversionRequest;
 import edu.itba.class10.domain.entity.money.MoneyAmount;
@@ -33,7 +34,8 @@ public class ExchangeControllerTest {
 				BigDecimal.valueOf(100));
 
 		final var request = new SingleConversionRequest().to(Currency.EUR).from(Currency.USD).amount(100.0);
-		final var controller = new ExchangeController(this.currencyConverter, this.getSingleConversions);
+		final var controller = new ExchangeController(this.currencyConverter, this.getSingleConversions,
+				new SingleConversionMapper());
 
 		when(this.currencyConverter.convert(requestedAmount, requestedCurrency)).thenReturn(expectedAmount);
 

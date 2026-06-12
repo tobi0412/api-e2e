@@ -7,10 +7,12 @@ import edu.itba.class10.converter.api.domain.SingleConversionsResponse;
 import edu.itba.class10.domain.entity.money.Currency;
 import edu.itba.class10.domain.entity.money.MoneyAmount;
 import edu.itba.class10.domain.persistence.SingleConversionEntity;
+import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.util.List;
 
+@Component
 public class SingleConversionMapper {
 	public MoneyAmount toMoneyAmount(final SingleConversionRequest request) {
 		return MoneyAmount.create(Currency.valueOf(request.getFrom().name()), BigDecimal.valueOf(request.getAmount()));
