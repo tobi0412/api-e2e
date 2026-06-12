@@ -4,6 +4,7 @@ import edu.itba.class10.converter.api.domain.Currency;
 import edu.itba.class10.converter.api.domain.SingleConversionRequest;
 import edu.itba.class10.domain.entity.money.MoneyAmount;
 import edu.itba.class10.domain.usecases.exchangerate.CurrencyConverter;
+import edu.itba.class10.domain.usecases.exchangerate.GetSingleConversions;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -20,6 +21,9 @@ public class ExchangeControllerTest {
 	@Mock
 	private CurrencyConverter currencyConverter;
 
+	@Mock
+	private GetSingleConversions getSingleConversions;
+
 	@Test
 	void testSingleRequest() {
 		// Given
@@ -29,7 +33,7 @@ public class ExchangeControllerTest {
 				BigDecimal.valueOf(100));
 
 		final var request = new SingleConversionRequest().to(Currency.EUR).from(Currency.USD).amount(100.0);
-		final var controller = new ExchangeController(this.currencyConverter);
+		final var controller = new ExchangeController(this.currencyConverter, this.getSingleConversions);
 
 		when(this.currencyConverter.convert(requestedAmount, requestedCurrency)).thenReturn(expectedAmount);
 

@@ -115,6 +115,33 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
+  /api/v1/exchange/conversions:
+    get:
+      tags:
+        - Exchange
+      summary: List all persisted single currency conversions
+      operationId: getSingleConversions
+      responses:
+        '200':
+          description: Persisted single conversions retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleConversionsResponse'
+              examples:
+                success:
+                  value:
+                    conversions:
+                      - date: '2026-06-12'
+                        from:
+                          currency: EUR
+                          amount: 100.00
+                        to:
+                          currency: USD
+                          amount: 10200.00
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
 components:
   parameters:
     fromCurrency:
@@ -275,6 +302,32 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ConvertedAmount'
+
+    SingleConversionRecord:
+      type: object
+      required:
+        - date
+        - from
+        - to
+      properties:
+        date:
+          type: string
+          format: date
+          example: '2026-06-12'
+        from:
+          $ref: '#/components/schemas/ConvertedAmount'
+        to:
+          $ref: '#/components/schemas/ConvertedAmount'
+
+    SingleConversionsResponse:
+      type: object
+      required:
+        - conversions
+      properties:
+        conversions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SingleConversionRecord'
 
     ExchangeRateResponse:
       type: object
