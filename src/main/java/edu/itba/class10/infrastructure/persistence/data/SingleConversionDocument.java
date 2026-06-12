@@ -6,6 +6,8 @@ import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.MongoId;
 
+import java.math.BigDecimal;
+
 @Data
 @AllArgsConstructor
 @Document(collection = "single_conversions")
@@ -16,6 +18,6 @@ public class SingleConversionDocument {
 	private String date;
 	private String fromCurrency;
 	private String toCurrency;
-	private double fromAmount;
-	private double toAmount;
+	private BigDecimal fromAmount;
+	private BigDecimal toAmount;
 }

@@ -1,6 +1,7 @@
 package edu.itba.class10.domain.model;
 
 import edu.itba.class10.domain.entity.money.Currency;
+import edu.itba.class10.domain.exception.ExchangeRateUnavailableException;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -15,15 +16,14 @@ public class ExchangeRateResponse {
 	private Map<Currency, Double> data;
 
 	public static ExchangeRateResponse empty() {
-		return new ExchangeRateResponse(Map.of()) {
-			@Override
-			public double getExchange(Currency toCurrency) {
-				return 0;
-			}
-		};
+		return new ExchangeRateResponse(Map.of());
 	}
 
 	public double getExchange(final Currency toCurrency) {
-		return this.data.getOrDefault(toCurrency, 0.0);
+		final var rate = this.data.get(toCurrency);
+		if (rate == null) {
+			throw new ExchangeRateUnavailableException(toCurrency);
+		}
+		return rate;
 	}
 }

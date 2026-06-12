@@ -2,13 +2,13 @@ package edu.itba.class10;
 
 import edu.itba.class10.application.usecase.CurrencyConverterImpl;
 import edu.itba.class10.domain.entity.money.MoneyAmount;
+import edu.itba.class10.domain.exception.ExchangeRateUnavailableException;
 import edu.itba.class10.domain.model.ExchangeRateResponse;
 import edu.itba.class10.domain.persistence.ExchangePersistence;
 import edu.itba.class10.domain.provider.ExchangeRateProvider;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
@@ -17,6 +17,7 @@ import java.util.Map;
 import static edu.itba.class10.domain.entity.money.Currency.*;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
@@ -26,21 +27,19 @@ class CurrencyConverterTest {
 	@Mock
 	private ExchangeRateProvider mockExchangeRateProvider;
 
-	@Spy
+	@Mock
 	private ExchangePersistence exchangePersistence;
 
 	@Test
-	void givenTheRequestFailsThenTheConversionShouldBeZero() {
+	void givenTheRateIsUnavailableThenConversionFailsAndIsNotPersisted() {
 		// Given
 		when(this.mockExchangeRateProvider.getExchangeRate(any())).thenReturn(ExchangeRateResponse.empty());
 		final var converter = new CurrencyConverterImpl(this.mockExchangeRateProvider, this.exchangePersistence);
 
-		// When
-		final var result = converter.convert(MoneyAmount.create(EUR, 100), USD);
-
-		// Then
-		final var expected = MoneyAmount.create(USD, 0);
-		assertThat(result, is(expected));
+		// When / Then
+		assertThrows(ExchangeRateUnavailableException.class,
+				() -> converter.convertAndRecord(MoneyAmount.create(EUR, 100), USD));
+		verify(this.exchangePersistence, never()).save(any());
 	}
 
 	@Test

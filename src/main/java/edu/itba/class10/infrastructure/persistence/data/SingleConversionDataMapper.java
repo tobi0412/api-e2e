@@ -11,8 +11,7 @@ import java.time.LocalDate;
 public class SingleConversionDataMapper {
 	public SingleConversionDocument toDocument(SingleConversionEntity entity) {
 		return new SingleConversionDocument(null, entity.date().toString(), entity.from().currency().toString(),
-				entity.to().currency().toString(), entity.from().amount().doubleValue(),
-				entity.to().amount().doubleValue());
+				entity.to().currency().toString(), entity.from().amount(), entity.to().amount());
 	}
 
 	public SingleConversionEntity toDomain(SingleConversionDocument document) {
