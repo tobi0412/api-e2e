@@ -31,3 +31,7 @@ docs/
 
 # Maven build output
 target/
+
+# Local environment secrets
+.env
+src/main/resources/local-config.yml

@@ -16,7 +16,7 @@ tags:
     description: Currency conversion and historical rates
 
 paths:
-  /api/v1/exchange/convert:
+  /v1/exchange/convert:
     post:
       tags:
         - Exchange
@@ -51,7 +51,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/v1/exchange/convert/bulk:
+  /v1/exchange/convert/bulk:
     get:
       tags:
         - Exchange
@@ -83,7 +83,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/v1/exchange/historical:
+  /v1/exchange/historical:
     get:
       tags:
         - Exchange
@@ -115,7 +115,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/v1/exchange/conversions:
+  /v1/exchange/conversions:
     get:
       tags:
         - Exchange

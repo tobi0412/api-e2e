@@ -31,11 +31,11 @@ class SingleConversionsApiIT extends IntegrationTest {
 	void persistsConversionAndReturnsItInListing() {
 		final var request = new SingleConversionRequest().from(Currency.EUR).to(Currency.USD).amount(100.0);
 
-		final var convertResponse = this.restTemplate.postForEntity("/api/v1/exchange/convert", request,
+		final var convertResponse = this.restTemplate.postForEntity("/v1/exchange/convert", request,
 				ConvertedAmount.class);
 		assertThat(convertResponse.getStatusCode(), is(HttpStatus.OK));
 
-		final var listResponse = this.restTemplate.getForEntity("/api/v1/exchange/conversions",
+		final var listResponse = this.restTemplate.getForEntity("/v1/exchange/conversions",
 				SingleConversionsResponse.class);
 		assertThat(listResponse.getStatusCode(), is(HttpStatus.OK));
 
