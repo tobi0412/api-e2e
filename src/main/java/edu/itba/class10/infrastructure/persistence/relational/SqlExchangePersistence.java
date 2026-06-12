@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -24,5 +25,11 @@ public class SqlExchangePersistence implements ExchangePersistence {
 
 	public Optional<SingleConversionEntity> findById(long id) {
 		return this.singleConversionJpaRepository.findById(id).map(this.singleConversionSqlMapper::toDomain);
+	}
+
+	@Override
+	public List<SingleConversionEntity> findAll() {
+		return this.singleConversionJpaRepository.findAll().stream().map(this.singleConversionSqlMapper::toDomain)
+				.toList();
 	}
 }

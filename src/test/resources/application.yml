@@ -1,6 +1,9 @@
 spring:
   application:
     name: Exchange
+  cloud:
+    config:
+      enabled: false
 logging:
   level:
     root: INFO
